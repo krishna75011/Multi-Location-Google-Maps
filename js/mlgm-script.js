@@ -27,7 +27,6 @@
             var locations = $mapElement.data('locations');
             var zoom = parseInt($mapElement.data('zoom')) || 10;
             var markerColor = $mapElement.data('marker-color') || '#FF0000';
-            var mapOptions = $mapElement.data('map-options') || {};
 
             // Validate locations
             if (!locations || locations.length === 0) {
@@ -40,7 +39,7 @@
 
             // Initialize map
             try {
-                initializeMap($mapElement[0], locations, zoom, markerColor, mapOptions);
+                initializeMap($mapElement[0], locations, zoom, markerColor);
                 $mapElement.data('mlgm-initialized', true);
             } catch (error) {
                 console.error('Map initialization error:', error);
@@ -52,126 +51,144 @@
     /**
      * Initialize a single map
      */
-    function initializeMap(mapElement, locations, zoom, markerColor, mapOptions) {
-        console.log(google.maps);
-        google.maps.importLibrary("maps").then(({Map}) => {
-            // Calculate center point
-            var bounds = new google.maps.LatLngBounds();
-            var center = {
-                lat: locations[0].lat,
-                lng: locations[0].lng
-            };
+    function initializeMap(mapElement, locations, zoom, markerColor) {
+        // Calculate center point
+        var bounds = new google.maps.LatLngBounds();
+        var center = {
+            lat: locations[0].lat,
+            lng: locations[0].lng
+        };
 
-            // Map options
-            var mapOptions = {
-                zoom: zoom,
-                center: center,
-                mapTypeControl: true,
-                mapTypeControlOptions: {
-                    style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
-                    position: google.maps.ControlPosition.TOP_RIGHT
-                },
-                zoomControl: true,
-                zoomControlOptions: {
-                    position: google.maps.ControlPosition.RIGHT_CENTER
-                },
-                scaleControl: true,
-                streetViewControl: true,
-                streetViewControlOptions: {
-                    position: google.maps.ControlPosition.RIGHT_CENTER
-                },
-                fullscreenControl: true,
-                fullscreenControlOptions: {
-                    position: google.maps.ControlPosition.RIGHT_TOP
-                },
-                gestureHandling: 'cooperative',
-                styles: [], // You can add custom map styles here
-                ...mapOptions
-            };
+        // Map options
+        var mapOptions = {
+            zoom: zoom,
+            center: center,
+            mapTypeControl: true,
+            mapTypeControlOptions: {
+                style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
+                position: google.maps.ControlPosition.TOP_RIGHT
+            },
+            zoomControl: true,
+            zoomControlOptions: {
+                position: google.maps.ControlPosition.RIGHT_CENTER
+            },
+            scaleControl: true,
+            streetViewControl: true,
+            streetViewControlOptions: {
+                position: google.maps.ControlPosition.RIGHT_CENTER
+            },
+            fullscreenControl: true,
+            fullscreenControlOptions: {
+                position: google.maps.ControlPosition.RIGHT_TOP
+            },
+            gestureHandling: 'cooperative',
+            styles: [] // You can add custom map styles here
+        };
 
-            // Create map
-            var map = new Map(mapElement, mapOptions);
+        // Create map
+        var map = new google.maps.Map(mapElement, mapOptions);
 
-            // Create info window (shared by all markers)
-            var infoWindow = new google.maps.InfoWindow();
+        // Create info window (shared by all markers)
+        var infoWindow = new google.maps.InfoWindow();
 
-            // Add markers
-            locations.forEach(function(location, index) {
-                addMarker(map, location, infoWindow, markerColor, bounds);
-            });
-
-            // Fit map to show all markers if multiple locations
-            if (locations.length > 1) {
-                map.fitBounds(bounds);
-                
-                // Set a maximum zoom level after fitting bounds
-                var listener = google.maps.event.addListener(map, "idle", function() {
-                    if (map.getZoom() > 16) {
-                        map.setZoom(16);
-                    }
-                    google.maps.event.removeListener(listener);
-                });
-            }
-
-            // Make map responsive
-            makeMapResponsive(map);
+        // Add markers
+        locations.forEach(function(location, index) {
+            addMarker(map, location, infoWindow, markerColor, bounds);
         });
+
+        // Fit map to show all markers if multiple locations
+        if (locations.length > 1) {
+            map.fitBounds(bounds);
+            
+            // Set a maximum zoom level after fitting bounds
+            var listener = google.maps.event.addListener(map, "idle", function() {
+                if (map.getZoom() > 16) {
+                    map.setZoom(16);
+                }
+                google.maps.event.removeListener(listener);
+            });
+        }
+
+        // Make map responsive
+        makeMapResponsive(map);
     }
 
     /**
      * Add a marker to the map
      */
     function addMarker(map, location, infoWindow, markerColor, bounds) {
-        google.maps.importLibrary("marker").then(({AdvancedMarkerElement}) => {
-            // Create marker position
-            var position = {
-                lat: parseFloat(location.lat),
-                lng: parseFloat(location.lng)
-            };
+        // Create marker position
+        var position = {
+            lat: parseFloat(location.lat),
+            lng: parseFloat(location.lng)
+        };
 
-            // Create marker
-            var marker = new AdvancedMarkerElement({
-                position: position,
-                map: map,
-                title: location.title || 'Location',
-            });
+        // Create custom marker icon (SVG)
+        var markerIcon = {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: 10,
+            fillColor: markerColor,
+            fillOpacity: 1,
+            strokeColor: '#FFFFFF',
+            strokeWeight: 2
+        };
 
-            // Extend bounds
-            bounds.extend(position);
+        // Alternative: Use a pin-shaped marker
+        var pinIcon = {
+            path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
+            fillColor: markerColor,
+            fillOpacity: 1,
+            strokeColor: '#FFFFFF',
+            strokeWeight: 2,
+            scale: 1,
+            anchor: new google.maps.Point(0, 0)
+        };
 
-            // Create info window content
-            var infoContent = createInfoWindowContent(location);
+        // Create marker
+        var marker = new google.maps.Marker({
+            position: position,
+            map: map,
+            title: location.title || 'Location',
+            icon: pinIcon,
+            animation: google.maps.Animation.DROP,
+            optimized: false
+        });
 
-            // Hover event - show info window
-            marker.addListener('mouseover', function() {
-                infoWindow.setContent(infoContent);
-                infoWindow.open(map, marker);
-            });
+        // Extend bounds
+        bounds.extend(position);
 
-            // Mouse out event - close info window after delay
-            marker.addListener('mouseout', function() {
-                setTimeout(function() {
-                    // Only close if not hovering over info window
-                    if (!$(infoWindow.getContent()).is(':hover')) {
-                        infoWindow.close();
-                    }
-                }, 300);
-            });
+        // Create info window content
+        var infoContent = createInfoWindowContent(location);
 
-            // Click event - open Google Maps
-            marker.addListener('click', function() {
-                openGoogleMaps(location);
-            });
+        // Hover event - show info window
+        marker.addListener('mouseover', function() {
+            infoWindow.setContent(infoContent);
+            infoWindow.open(map, marker);
+        });
 
-            // Marker animation on hover
-            marker.addListener('mouseover', function() {
-                if (marker.getAnimation() === null) {
-                    marker.setAnimation(google.maps.Animation.BOUNCE);
-                    setTimeout(function() {
-                        marker.setAnimation(null);
-                    }, 750); // Bounce once
+        // Mouse out event - close info window after delay
+        marker.addListener('mouseout', function() {
+            setTimeout(function() {
+                // Only close if not hovering over info window
+                if (!$(infoWindow.getContent()).is(':hover')) {
+                    infoWindow.close();
                 }
-            });
+            }, 300);
+        });
+
+        // Click event - open Google Maps
+        marker.addListener('click', function() {
+            openGoogleMaps(location);
+        });
+
+        // Marker animation on hover
+        marker.addListener('mouseover', function() {
+            if (marker.getAnimation() === null) {
+                marker.setAnimation(google.maps.Animation.BOUNCE);
+                setTimeout(function() {
+                    marker.setAnimation(null);
+                }, 750); // Bounce once
+            }
         });
     }
 
@@ -281,6 +298,19 @@
         }
     });
 
-    initializeMaps();
+    // Wait for Google Maps to load before initializing
+    function initWhenReady() {
+        if (typeof google !== 'undefined' && typeof google.maps !== 'undefined') {
+            initializeMaps();
+        } else {
+            // Check again after a short delay
+            setTimeout(initWhenReady, 100);
+        }
+    }
+
+    // Initialize when document is ready
+    $(document).ready(function() {
+        initWhenReady();
+    });
 
 })(jQuery);

@@ -92,7 +92,7 @@ class Multi_Location_Google_Maps_Pro {
         if (!empty($api_key)) {
             wp_enqueue_script(
                 'google-maps',
-                'https://maps.googleapis.com/maps/api/js?key=' . esc_attr($api_key) . '&loading=async&callback=initMLGMMaps&libraries=marker',
+                'https://maps.googleapis.com/maps/api/js?key=' . esc_attr($api_key) . '&loading=async&callback=initMLGMMaps',
                 array(),
                 null,
                 true
@@ -724,10 +724,6 @@ class Multi_Location_Google_Maps_Pro {
         }
         
         $map_id = 'mlgm-map-' . uniqid();
-        $map_options = array(
-            'zoom' => $atts['zoom'],
-            'mapId' => 'mlgm-map'
-        );
         
         ob_start();
         ?>
@@ -735,7 +731,6 @@ class Multi_Location_Google_Maps_Pro {
             <div id="<?php echo esc_attr($map_id); ?>" 
                  class="mlgm-map" 
                  data-zoom="<?php echo esc_attr($atts['zoom']); ?>"
-                 data-map-options='<?php echo esc_attr(json_encode($map_options)); ?>'
                  data-locations='<?php echo esc_attr(json_encode(array_values($valid_locations))); ?>'
                  data-marker-color="<?php echo esc_attr($marker_color); ?>">
             </div>
