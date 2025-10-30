@@ -105,6 +105,22 @@ class Multi_Location_Google_Maps_Pro {
         // Geocode addresses if needed
         $locations = $this->process_locations($locations);
         
+        wp_enqueue_script(
+            $this->plugin_name,
+            plugin_dir_url(__FILE__) . 'js/mlgm-script.js',
+            array('jquery'),
+            $this->version,
+            true
+        );
+
+        $script = "function initMLGMMaps() {\n";
+        $script .= "    var script = document.createElement('script');\n";
+        $script .= "    script.src = '" . plugin_dir_url(__FILE__) . "js/mlgm-script.js';\n";
+        $script .= "    document.head.appendChild(script);\n";
+        $script .= "}";
+
+        wp_add_inline_script('google-maps', $script);
+
         wp_localize_script($this->plugin_name, 'mlgmData', array(
             'locations' => $locations,
             'defaultZoom' => intval(get_option('mlgm_default_zoom', 10)),
