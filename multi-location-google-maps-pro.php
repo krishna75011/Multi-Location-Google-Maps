@@ -92,21 +92,12 @@ class Multi_Location_Google_Maps_Pro {
         if (!empty($api_key)) {
             wp_enqueue_script(
                 'google-maps',
-                'https://maps.googleapis.com/maps/api/js?key=' . esc_attr($api_key) . '&callback=initMLGMMaps',
+                'https://maps.googleapis.com/maps/api/js?key=' . esc_attr($api_key) . '&loading=async&callback=initMLGMMaps',
                 array(),
                 null,
                 true
             );
         }
-        
-        wp_enqueue_style(
-            $this->plugin_name,
-            plugin_dir_url(__FILE__) . 'css/mlgm-styles.css',
-            array(),
-            $this->version
-        );
-        
-        wp_add_inline_script('google-maps', 'function initMLGMMaps() { jQuery(document).ready(function() { initializeMaps(); }); }');
         
         // Pass data to JavaScript
         $locations = json_decode(get_option('mlgm_locations', '[]'), true);
