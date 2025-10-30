@@ -54,7 +54,8 @@ class Multi_Location_Google_Maps_Pro
         register_setting('mlgm_settings', 'mlgm_locations');
         register_setting('mlgm_settings', 'mlgm_default_zoom');
         register_setting('mlgm_settings', 'mlgm_map_height');
-        register_setting('mlgm_settings', 'mlgm_marker_color');
+
+        register_setting('mlgm_settings', 'mlgm_marker_image');
     }
 
     // AJAX handler for geocoding
@@ -120,7 +121,8 @@ class Multi_Location_Google_Maps_Pro
             'apiKey' => get_option('mlgm_api_key', ''),
             'locations' => $locations,
             'defaultZoom' => intval(get_option('mlgm_default_zoom', 10)),
-            'markerColor' => get_option('mlgm_marker_color', '#FF0000'),
+            'markerImage' => get_option('mlgm_marker_image', ''),
+
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('mlgm_nonce')
         ));
@@ -334,13 +336,21 @@ class Multi_Location_Google_Maps_Pro
 
                     <tr>
                         <th scope="row">
-                            <label for="mlgm_marker_color">Marker Color</label>
+                            <label for="mlgm_marker_image">Custom Marker Image URL</label>
                         </th>
                         <td>
-                            <input type="color"
-                                id="mlgm_marker_color"
-                                name="mlgm_marker_color"
-                                value="<?php echo esc_attr(get_option('mlgm_marker_color', '#FF0000')); ?>">
+                            <input type="text"
+                                id="mlgm_marker_image"
+                                name="mlgm_marker_image"
+                                value="<?php echo esc_attr(get_option('mlgm_marker_image', '')); ?>"
+                                class="regular-text"
+                                style="width: 500px; max-width: 100%;">
+                            <p class="description">Custom image for your map markers. Recommended size: 32x32 pixels.</p>
+                            <div id="mlgm_marker_image_preview" style="margin-top: 10px;">
+                                <?php if (!empty(get_option('mlgm_marker_image', ''))) : ?>
+                                    <img src="<?php echo esc_attr(get_option('mlgm_marker_image', '')); ?>" style="max-width: 100px; height: auto;">
+                                <?php endif; ?>
+                            </div>
                         </td>
                     </tr>
                 </table>

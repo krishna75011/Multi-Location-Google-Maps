@@ -16,8 +16,8 @@ function initializeMaps() {
 
             // Get map data
             var locations = $mapElement.data('locations');
-            var zoom = parseInt($mapElement.data('zoom')) || 10;
-            var markerColor = $mapElement.data('marker-color') || '#FF0000';
+            var zoom = 10;
+            var markerImage = mlgmData.markerImage;
 
             // Validate locations
             if (!locations || locations.length === 0) {
@@ -30,7 +30,7 @@ function initializeMaps() {
 
             // Initialize map
             try {
-                initializeMap($mapElement[0], locations, zoom, markerColor);
+                initializeMap($mapElement[0], locations, zoom, markerImage);
                 $mapElement.data('mlgm-initialized', true);
             } catch (error) {
                 console.error('Map initialization error:', error);
@@ -41,7 +41,7 @@ function initializeMaps() {
     })(jQuery);
 }
 
-function initializeMap(mapElement, locations, zoom, markerColor) {
+function initializeMap(mapElement, locations, zoom, markerImage) {
     (function ($) {
         // Calculate center point
         var bounds = new google.maps.LatLngBounds();
@@ -89,20 +89,12 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
 
         // Add markers
         locations.forEach(function (location, index) {
-            addMarker(map, location, infoWindow, markerColor, bounds);
+            addMarker(map, location, infoWindow, markerImage, bounds);
         });
 
         // Fit map to show all markers if multiple locations
         if (locations.length > 1) {
             map.fitBounds(bounds);
-
-            // Set a maximum zoom level after fitting bounds
-            var listener = google.maps.event.addListener(map, "idle", function () {
-                if (map.getZoom() > 16) {
-                    map.setZoom(16);
-                }
-                google.maps.event.removeListener(listener);
-            });
         }
 
         // Make map responsive
@@ -110,28 +102,19 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
     })(jQuery);
 }
 
-function addMarker(map, location, infoWindow, markerColor, bounds) {
+function addMarker(map, location, infoWindow, markerImage, bounds) {
     (function ($) {
+        console.log('markerImage:', markerImage);
         // Create marker position
         var position = {
             lat: parseFloat(location.lat),
             lng: parseFloat(location.lng)
         };
 
-        // Create custom marker icon (SVG)
-        var markerIcon = {
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 10,
-            fillColor: markerColor,
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2
-        };
-
         // Alternative: Use a pin-shaped marker
         var pinIcon = {
             path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
-            fillColor: markerColor,
+            fillColor: '#FF0000',
             fillOpacity: 1,
             strokeColor: '#FFFFFF',
             strokeWeight: 2,
@@ -144,7 +127,7 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
             position: position,
             map: map,
             title: location.title || 'Location',
-            icon: markerIcon,
+            icon: markerImage || pinIcon,
             animation: google.maps.Animation.DROP,
             optimized: false
         });
