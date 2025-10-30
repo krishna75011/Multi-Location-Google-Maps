@@ -80,7 +80,15 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
         var map = new google.maps.Map(mapElement, mapOptions);
 
         // Create info window (shared by all markers)
-        var infoWindow = new google.maps.InfoWindow();
+        var infoWindow = new google.maps.InfoWindow({
+            disableAutoPan: true,
+            closeBoxURL: ""
+        });
+
+        // Close info window when clicking on the map
+        map.addListener('click', function() {
+            infoWindow.close();
+        });
 
         // Add markers
         locations.forEach(function(location, index) {
@@ -150,34 +158,18 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
         // Create info window content
         var infoContent = createInfoWindowContent(location);
 
-        let closeTimeout;
-
         // Hover event - show info window
         marker.addListener('mouseover', function() {
-            clearTimeout(closeTimeout);
             infoWindow.setContent(infoContent);
             infoWindow.open(map, marker);
         });
 
-        // Mouse out event - close info window after delay
-        marker.addListener('mouseout', function() {
-            closeTimeout = setTimeout(function() {
-                infoWindow.close();
-            }, 1000);
-        });
-
-        // Clear timeout when hovering over the info window
+        // Click event on info window - close it
         infoWindow.addListener('domready', function() {
             const infoWindowElement = document.querySelector('.mlgm-info-window-content');
             if (infoWindowElement) {
-                infoWindowElement.addEventListener('mouseover', function() {
-                    clearTimeout(closeTimeout);
-                });
-
-                infoWindowElement.addEventListener('mouseout', function() {
-                    closeTimeout = setTimeout(function() {
-                        infoWindow.close();
-                    }, 1000);
+                infoWindowElement.addEventListener('click', function() {
+                    infoWindow.close();
                 });
             }
         });
