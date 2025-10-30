@@ -737,7 +737,7 @@ class Multi_Location_Google_Maps_Pro
         $map_id = 'mlgm-map-' . uniqid();
 
         $api_key = get_option('mlgm_api_key', '');
-        $google_maps_url = 'https://maps.googleapis.com/maps/api/js?key=' . $api_key . '&v=weekly&callback=initializeMaps';
+        $google_maps_url = 'https://maps.googleapis.com/maps/api/js?key=' . $api_key . '&v=weekly&callback=initializeMaps&loading=async';
 
         ob_start();
     ?>
