@@ -209,7 +209,7 @@ function createInfoWindowContent(location) {
     }
     
     // View on Google Maps button
-    var googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location.lat + ',' + location.lng);
+    var googleMapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(location.address) + '&z=13&t=m&hl=en&gl=IN&mapclient=embed';
     content += '<a href="' + googleMapsUrl + '" class="mlgm-view-on-google" target="_blank">View on Google Maps</a>';
     
     content += '</div>';
