@@ -89,15 +89,13 @@ class Multi_Location_Google_Maps_Pro {
     public function enqueue_scripts() {
         $api_key = get_option('mlgm_api_key', '');
         
-        if (!empty($api_key)) {
-            wp_enqueue_script(
-                'google-maps',
-                'https://maps.googleapis.com/maps/api/js?key=' . esc_attr($api_key) . '&loading=async&callback=initMLGMMaps',
-                array(),
-                null,
-                true
-            );
-        }
+        wp_enqueue_script(
+            'google-maps-loader',
+            'https://cdn.jsdelivr.net/npm/@googlemaps/js-api-loader@latest/dist/index.min.js',
+            array(),
+            null,
+            true
+        );
         
         // Pass data to JavaScript
         $locations = json_decode(get_option('mlgm_locations', '[]'), true);
@@ -122,6 +120,7 @@ class Multi_Location_Google_Maps_Pro {
         wp_add_inline_script('google-maps', $script);
 
         wp_localize_script($this->plugin_name, 'mlgmData', array(
+            'apiKey' => get_option('mlgm_api_key', ''),
             'locations' => $locations,
             'defaultZoom' => intval(get_option('mlgm_default_zoom', 10)),
             'markerColor' => get_option('mlgm_marker_color', '#FF0000'),

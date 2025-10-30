@@ -5,6 +5,16 @@
 (function($) {
     'use strict';
 
+    const loader = new google.maps.plugins.loader.Loader({
+        apiKey: mlgmData.apiKey,
+        version: "weekly",
+        libraries: ["maps", "marker"],
+    });
+
+    loader.load().then(() => {
+        initializeMaps();
+    });
+
     /**
      * Initialize all maps on the page
      */
@@ -17,12 +27,6 @@
                 return;
             }
             
-            // Check if Google Maps API is loaded
-            if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-                $mapElement.html('<div class="mlgm-map-error">Google Maps API is not loaded. Please check your API key in settings.</div>');
-                return;
-            }
-
             // Get map data
             var locations = $mapElement.data('locations');
             var zoom = parseInt($mapElement.data('zoom')) || 10;
@@ -82,7 +86,8 @@
                 position: google.maps.ControlPosition.RIGHT_TOP
             },
             gestureHandling: 'cooperative',
-            styles: [] // You can add custom map styles here
+            styles: [], // You can add custom map styles here
+            mapId: 'mlgm-map'
         };
 
         // Create map
@@ -123,35 +128,11 @@
             lng: parseFloat(location.lng)
         };
 
-        // Create custom marker icon (SVG)
-        var markerIcon = {
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 10,
-            fillColor: markerColor,
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2
-        };
-
-        // Alternative: Use a pin-shaped marker
-        var pinIcon = {
-            path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
-            fillColor: markerColor,
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2,
-            scale: 1,
-            anchor: new google.maps.Point(0, 0)
-        };
-
         // Create marker
-        var marker = new google.maps.Marker({
+        var marker = new google.maps.marker.AdvancedMarkerElement({
             position: position,
             map: map,
             title: location.title || 'Location',
-            icon: pinIcon,
-            animation: google.maps.Animation.DROP,
-            optimized: false
         });
 
         // Extend bounds
@@ -161,34 +142,9 @@
         var infoContent = createInfoWindowContent(location);
 
         // Hover event - show info window
-        marker.addListener('mouseover', function() {
+        marker.addListener('gmp-click', function() {
             infoWindow.setContent(infoContent);
             infoWindow.open(map, marker);
-        });
-
-        // Mouse out event - close info window after delay
-        marker.addListener('mouseout', function() {
-            setTimeout(function() {
-                // Only close if not hovering over info window
-                if (!$(infoWindow.getContent()).is(':hover')) {
-                    infoWindow.close();
-                }
-            }, 300);
-        });
-
-        // Click event - open Google Maps
-        marker.addListener('click', function() {
-            openGoogleMaps(location);
-        });
-
-        // Marker animation on hover
-        marker.addListener('mouseover', function() {
-            if (marker.getAnimation() === null) {
-                marker.setAnimation(google.maps.Animation.BOUNCE);
-                setTimeout(function() {
-                    marker.setAnimation(null);
-                }, 750); // Bounce once
-            }
         });
     }
 
@@ -216,7 +172,7 @@
         }
         
         // View on Google Maps button
-        content += '<a href="#" class="mlgm-view-on-google" onclick="return false;">View on Google Maps</a>';
+        content += '<a href="#" class="mlgm-view-on-google" onclick="openGoogleMaps(event, ' + JSON.stringify(location) + ')">View on Google Maps</a>';
         
         content += '</div>';
         
@@ -226,7 +182,8 @@
     /**
      * Open location in Google Maps
      */
-    function openGoogleMaps(location) {
+    window.openGoogleMaps = function(event, location) {
+        event.preventDefault();
         var url = 'https://www.google.com/maps/search/?api=1&query=';
         
         // Use coordinates for precise location
@@ -277,40 +234,5 @@
         };
         return text.replace(/[&<>"']/g, function(m) { return map[m]; });
     }
-
-    // Handle info window link clicks
-    $(document).on('click', '.mlgm-view-on-google', function(e) {
-        e.preventDefault();
-        
-        // Get location data from the parent info window
-        var $infoWindow = $(this).closest('.mlgm-info-window');
-        var $map = $('.mlgm-map').first();
-        var locations = $map.data('locations');
-        
-        // Find the matching location
-        var title = $infoWindow.find('h3').text();
-        var location = locations.find(function(loc) {
-            return loc.title === title;
-        });
-        
-        if (location) {
-            openGoogleMaps(location);
-        }
-    });
-
-    // Wait for Google Maps to load before initializing
-    function initWhenReady() {
-        if (typeof google !== 'undefined' && typeof google.maps !== 'undefined') {
-            initializeMaps();
-        } else {
-            // Check again after a short delay
-            setTimeout(initWhenReady, 100);
-        }
-    }
-
-    // Initialize when document is ready
-    $(document).ready(function() {
-        initWhenReady();
-    });
 
 })(jQuery);
