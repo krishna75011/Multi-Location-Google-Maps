@@ -59,10 +59,7 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
                 style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
                 position: google.maps.ControlPosition.TOP_RIGHT
             },
-            zoomControl: true,
-            zoomControlOptions: {
-                position: google.maps.ControlPosition.RIGHT_CENTER
-            },
+            zoomControl: false,
             scaleControl: true,
             streetViewControl: true,
             streetViewControlOptions: {
@@ -147,7 +144,7 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
             position: position,
             map: map,
             title: location.title || 'Location',
-            icon: pinIcon,
+            icon: markerIcon,
             animation: google.maps.Animation.DROP,
             optimized: false
         });
