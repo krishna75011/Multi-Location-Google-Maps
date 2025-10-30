@@ -150,20 +150,36 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
         // Create info window content
         var infoContent = createInfoWindowContent(location);
 
+        let closeTimeout;
+
         // Hover event - show info window
         marker.addListener('mouseover', function() {
+            clearTimeout(closeTimeout);
             infoWindow.setContent(infoContent);
             infoWindow.open(map, marker);
         });
 
         // Mouse out event - close info window after delay
         marker.addListener('mouseout', function() {
-            setTimeout(function() {
-                // Only close if not hovering over info window
-                if (!$(infoWindow.getContent()).is(':hover')) {
-                    infoWindow.close();
-                }
-            }, 300);
+            closeTimeout = setTimeout(function() {
+                infoWindow.close();
+            }, 1000);
+        });
+
+        // Clear timeout when hovering over the info window
+        infoWindow.addListener('domready', function() {
+            const infoWindowElement = document.querySelector('.mlgm-info-window-content');
+            if (infoWindowElement) {
+                infoWindowElement.addEventListener('mouseover', function() {
+                    clearTimeout(closeTimeout);
+                });
+
+                infoWindowElement.addEventListener('mouseout', function() {
+                    closeTimeout = setTimeout(function() {
+                        infoWindow.close();
+                    }, 1000);
+                });
+            }
         });
 
         // Click event - open Google Maps
@@ -184,7 +200,7 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
 }
 
 function createInfoWindowContent(location) {
-    var content = '<div class="mlgm-info-window">';
+    var content = '<div class="mlgm-info-window-content">';
     
     // Title
     if (location.title) {
