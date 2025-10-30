@@ -27,6 +27,7 @@
             var locations = $mapElement.data('locations');
             var zoom = parseInt($mapElement.data('zoom')) || 10;
             var markerColor = $mapElement.data('marker-color') || '#FF0000';
+            var mapOptions = $mapElement.data('map-options') || {};
 
             // Validate locations
             if (!locations || locations.length === 0) {
@@ -39,7 +40,7 @@
 
             // Initialize map
             try {
-                initializeMap($mapElement[0], locations, zoom, markerColor);
+                initializeMap($mapElement[0], locations, zoom, markerColor, mapOptions);
                 $mapElement.data('mlgm-initialized', true);
             } catch (error) {
                 console.error('Map initialization error:', error);
@@ -51,7 +52,10 @@
     /**
      * Initialize a single map
      */
-    function initializeMap(mapElement, locations, zoom, markerColor) {
+    async function initializeMap(mapElement, locations, zoom, markerColor, mapOptions) {
+        console.log(google.maps);
+        const { Map } = await google.maps.importLibrary("maps");
+
         // Calculate center point
         var bounds = new google.maps.LatLngBounds();
         var center = {
@@ -82,11 +86,12 @@
                 position: google.maps.ControlPosition.RIGHT_TOP
             },
             gestureHandling: 'cooperative',
-            styles: [] // You can add custom map styles here
+            styles: [], // You can add custom map styles here
+            ...mapOptions
         };
 
         // Create map
-        var map = new google.maps.Map(mapElement, mapOptions);
+        var map = new Map(mapElement, mapOptions);
 
         // Create info window (shared by all markers)
         var infoWindow = new google.maps.InfoWindow();
@@ -116,42 +121,20 @@
     /**
      * Add a marker to the map
      */
-    function addMarker(map, location, infoWindow, markerColor, bounds) {
+    async function addMarker(map, location, infoWindow, markerColor, bounds) {
+        const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+
         // Create marker position
         var position = {
             lat: parseFloat(location.lat),
             lng: parseFloat(location.lng)
         };
 
-        // Create custom marker icon (SVG)
-        var markerIcon = {
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 10,
-            fillColor: markerColor,
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2
-        };
-
-        // Alternative: Use a pin-shaped marker
-        var pinIcon = {
-            path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
-            fillColor: markerColor,
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2,
-            scale: 1,
-            anchor: new google.maps.Point(0, 0)
-        };
-
         // Create marker
-        var marker = new google.maps.Marker({
+        var marker = new AdvancedMarkerElement({
             position: position,
             map: map,
             title: location.title || 'Location',
-            icon: pinIcon,
-            animation: google.maps.Animation.DROP,
-            optimized: false
         });
 
         // Extend bounds
