@@ -78,7 +78,7 @@ function initializeMap(mapElement, locations, zoom, markerImage) {
 
         // Create info window (shared by all markers)
         var infoWindow = new google.maps.InfoWindow({
-            disableAutoPan: true,
+            disableAutoPan: false,
             closeBoxURL: ""
         });
 
