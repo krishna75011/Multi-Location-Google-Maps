@@ -26,8 +26,9 @@ class Multi_Location_Google_Maps_Pro {
         add_action('admin_notices', array($this, 'show_geocode_errors'));
         add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
         add_shortcode('mlgm_map', array($this, 'render_map_shortcode'));
-        add_action('wp_ajax_mlgm_geocode', array($this, 'ajax_geocode_address'));
     }
+
+
     
     // Add admin menu
     public function add_admin_menu() {
@@ -87,13 +88,18 @@ class Multi_Location_Google_Maps_Pro {
     
     // Enqueue scripts and styles
     public function enqueue_scripts() {
-        $api_key = get_option('mlgm_api_key', '');
+        wp_enqueue_style(
+            $this->plugin_name,
+            plugin_dir_url(__FILE__) . 'css/mlgm-styles.css',
+            array(),
+            $this->version
+        );
         
         wp_enqueue_script(
-            'google-maps-loader',
-            'https://cdn.jsdelivr.net/npm/@googlemaps/js-api-loader@latest/dist/index.min.js',
-            array(),
-            null,
+            $this->plugin_name,
+            plugin_dir_url(__FILE__) . 'js/mlgm-script.js',
+            array('jquery'),
+            $this->version,
             true
         );
         
@@ -103,22 +109,6 @@ class Multi_Location_Google_Maps_Pro {
         // Geocode addresses if needed
         $locations = $this->process_locations($locations);
         
-        wp_enqueue_script(
-            $this->plugin_name,
-            plugin_dir_url(__FILE__) . 'js/mlgm-script.js',
-            array('jquery'),
-            $this->version,
-            true
-        );
-
-        $script = "function initMLGMMaps() {\n";
-        $script .= "    var script = document.createElement('script');\n";
-        $script .= "    script.src = '" . plugin_dir_url(__FILE__) . "js/mlgm-script.js';\n";
-        $script .= "    document.head.appendChild(script);\n";
-        $script .= "}";
-
-        wp_add_inline_script('google-maps', $script);
-
         wp_localize_script($this->plugin_name, 'mlgmData', array(
             'apiKey' => get_option('mlgm_api_key', ''),
             'locations' => $locations,
@@ -724,7 +714,12 @@ class Multi_Location_Google_Maps_Pro {
         
         $map_id = 'mlgm-map-' . uniqid();
         
+        $api_key = get_option('mlgm_api_key', '');
+        $google_maps_url = 'https://maps.googleapis.com/maps/api/js?key=' . $api_key . '&v=weekly&callback=initializeMaps';
+
         ob_start();
+        ?>
+        <script src="<?php echo esc_url($google_maps_url); ?>" async defer></script>
         ?>
         <div class="mlgm-map-container" style="height: <?php echo esc_attr($atts['height']); ?>;">
             <div id="<?php echo esc_attr($map_id); ?>" 
