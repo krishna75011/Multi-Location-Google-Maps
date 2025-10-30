@@ -164,19 +164,16 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
             infoWindow.open(map, marker);
         });
 
-        // Click event on info window - close it
+        // Click event on info window - close it, unless it's the 'View on Google Maps' link
         infoWindow.addListener('domready', function() {
             const infoWindowElement = document.querySelector('.mlgm-info-window-content');
             if (infoWindowElement) {
-                infoWindowElement.addEventListener('click', function() {
-                    infoWindow.close();
+                infoWindowElement.addEventListener('click', function(event) {
+                    if (!event.target.classList.contains('mlgm-view-on-google')) {
+                        infoWindow.close();
+                    }
                 });
             }
-        });
-
-        // Click event - open Google Maps
-        marker.addListener('click', function() {
-            openGoogleMaps(location);
         });
 
         // Marker animation on hover
@@ -212,23 +209,15 @@ function createInfoWindowContent(location) {
     }
     
     // View on Google Maps button
-    content += '<a href="#" class="mlgm-view-on-google" onclick="openGoogleMaps(event, ' + JSON.stringify(location) + ')">View on Google Maps</a>';
+    var googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location.lat + ',' + location.lng);
+    content += '<a href="' + googleMapsUrl + '" class="mlgm-view-on-google" target="_blank">View on Google Maps</a>';
     
     content += '</div>';
     
     return content;
 }
 
-window.openGoogleMaps = function(event, location) {
-    event.preventDefault();
-    var url = 'https://www.google.com/maps/search/?api=1&query=';
-    
-    // Use coordinates for precise location
-    url += encodeURIComponent(location.lat + ',' + location.lng);
-    
-    // Open in new tab
-    window.open(url, '_blank');
-}
+
 
 function makeMapResponsive(map) {
     (function($) {
