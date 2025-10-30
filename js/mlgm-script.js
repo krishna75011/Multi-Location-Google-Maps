@@ -16,7 +16,7 @@ function initializeMaps() {
 
             // Get map data
             var locations = $mapElement.data('locations');
-            var zoom = 10;
+            var zoom = mlgmData.defaultZoom;
             var markerImage = mlgmData.markerImage;
 
             // Validate locations
