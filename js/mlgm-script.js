@@ -3,17 +3,17 @@
  */
 
 function initializeMaps() {
-    (function($) {
+    (function ($) {
         'use strict';
 
-        $('.mlgm-map').each(function() {
+        $('.mlgm-map').each(function () {
             var $mapElement = $(this);
-            
+
             // Skip if already initialized
             if ($mapElement.data('mlgm-initialized')) {
                 return;
             }
-            
+
             // Get map data
             var locations = $mapElement.data('locations');
             var zoom = parseInt($mapElement.data('zoom')) || 10;
@@ -42,7 +42,7 @@ function initializeMaps() {
 }
 
 function initializeMap(mapElement, locations, zoom, markerColor) {
-    (function($) {
+    (function ($) {
         // Calculate center point
         var bounds = new google.maps.LatLngBounds();
         var center = {
@@ -86,21 +86,21 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
         });
 
         // Close info window when clicking on the map
-        map.addListener('click', function() {
+        map.addListener('click', function () {
             infoWindow.close();
         });
 
         // Add markers
-        locations.forEach(function(location, index) {
+        locations.forEach(function (location, index) {
             addMarker(map, location, infoWindow, markerColor, bounds);
         });
 
         // Fit map to show all markers if multiple locations
         if (locations.length > 1) {
             map.fitBounds(bounds);
-            
+
             // Set a maximum zoom level after fitting bounds
-            var listener = google.maps.event.addListener(map, "idle", function() {
+            var listener = google.maps.event.addListener(map, "idle", function () {
                 if (map.getZoom() > 16) {
                     map.setZoom(16);
                 }
@@ -114,7 +114,7 @@ function initializeMap(mapElement, locations, zoom, markerColor) {
 }
 
 function addMarker(map, location, infoWindow, markerColor, bounds) {
-    (function($) {
+    (function ($) {
         // Create marker position
         var position = {
             lat: parseFloat(location.lat),
@@ -159,16 +159,16 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
         var infoContent = createInfoWindowContent(location);
 
         // Hover event - show info window
-        marker.addListener('mouseover', function() {
+        marker.addListener('mouseover', function () {
             infoWindow.setContent(infoContent);
             infoWindow.open(map, marker);
         });
 
         // Click event on info window - close it, unless it's the 'View on Google Maps' link
-        infoWindow.addListener('domready', function() {
+        infoWindow.addListener('domready', function () {
             const infoWindowElement = document.querySelector('.mlgm-info-window-content');
             if (infoWindowElement) {
-                infoWindowElement.addEventListener('click', function(event) {
+                infoWindowElement.addEventListener('click', function (event) {
                     if (!event.target.classList.contains('mlgm-view-on-google')) {
                         infoWindow.close();
                     }
@@ -177,10 +177,10 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
         });
 
         // Marker animation on hover
-        marker.addListener('mouseover', function() {
+        marker.addListener('mouseover', function () {
             if (marker.getAnimation() === null) {
                 marker.setAnimation(google.maps.Animation.BOUNCE);
-                setTimeout(function() {
+                setTimeout(function () {
                     marker.setAnimation(null);
                 }, 750); // Bounce once
             }
@@ -190,41 +190,42 @@ function addMarker(map, location, infoWindow, markerColor, bounds) {
 
 function createInfoWindowContent(location) {
     var content = '<div class="mlgm-info-window-content">';
-    
+
     // Title
     if (location.title) {
         content += '<h3>' + escapeHtml(location.title) + '</h3>';
     }
-    
+
     // Info/Description
     if (location.info) {
         content += '<div class="mlgm-info-description">';
         content += '<p>' + escapeHtml(location.info) + '</p>';
         content += '</div>';
     }
-    
+
     // Address
     if (location.address) {
-        content += '<p class="mlgm-info-address">📍 ' + escapeHtml(location.address) + '</p>';
+        content += '<p class="mlgm-info-address">' + escapeHtml(location.address) + '</p>';
     }
-    
+
     // View on Google Maps button
-    var googleMapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(location.address) + '&z=13&t=m&hl=en&gl=IN&mapclient=embed';
+    var searchQuery = location.title + ' ' + location.address;
+    var googleMapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(searchQuery) + '&z=13&t=m&hl=en&gl=IN&mapclient=embed';
     content += '<a href="' + googleMapsUrl + '" class="mlgm-view-on-google" target="_blank">View on Google Maps</a>';
-    
+
     content += '</div>';
-    
+
     return content;
 }
 
 
 
 function makeMapResponsive(map) {
-    (function($) {
+    (function ($) {
         // Recenter map on window resize
         var center = map.getCenter();
-        
-        $(window).on('resize', debounce(function() {
+
+        $(window).on('resize', debounce(function () {
             google.maps.event.trigger(map, 'resize');
             map.setCenter(center);
         }, 250));
@@ -233,11 +234,11 @@ function makeMapResponsive(map) {
 
 function debounce(func, wait) {
     var timeout;
-    return function() {
+    return function () {
         var context = this;
         var args = arguments;
         clearTimeout(timeout);
-        timeout = setTimeout(function() {
+        timeout = setTimeout(function () {
             func.apply(context, args);
         }, wait);
     };
@@ -251,5 +252,5 @@ function escapeHtml(text) {
         '"': '&quot;',
         "'": '&#039;'
     };
-    return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    return text.replace(/[&<>"']/g, function (m) { return map[m]; });
 }

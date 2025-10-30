@@ -1,4 +1,7 @@
 /* Multi Location Google Maps - Styles */
+:focus-visible {
+  outline: none !important;
+}
 .gm-style-iw-chr {
   display: none;
 }
@@ -20,14 +23,15 @@
 }
 
 /* Info Window Styling */
-.mlgm-info-window {
+.mlgm-info-window-content {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
-  padding: 10px;
+  padding: 10px 0 0;
   max-width: 250px;
+  text-align: center;
 }
 
-.mlgm-info-window h3 {
+.mlgm-info-window-content h5 {
   margin: 0 0 8px 0;
   font-size: 16px;
   font-weight: 600;
@@ -35,26 +39,26 @@
   line-height: 1.4;
 }
 
-.mlgm-info-window p {
+.mlgm-info-window-content p {
   margin: 5px 0;
   font-size: 14px;
   color: #666;
   line-height: 1.5;
 }
 
-.mlgm-info-window .mlgm-info-description {
+.mlgm-info-window-content .mlgm-info-description {
   margin-bottom: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid #eee;
 }
 
-.mlgm-info-window .mlgm-info-address {
+.mlgm-info-window-content .mlgm-info-address {
   font-size: 13px;
   color: #888;
   margin-bottom: 10px;
 }
 
-.mlgm-info-window .mlgm-view-on-google {
+.mlgm-info-window-content .mlgm-view-on-google {
   display: inline-block;
   padding: 8px 16px;
   background-color: #4285f4;
@@ -67,7 +71,7 @@
   margin-top: 5px;
 }
 
-.mlgm-info-window .mlgm-view-on-google:hover {
+.mlgm-info-window-content .mlgm-view-on-google:hover {
   background-color: #357ae8;
 }
 
@@ -133,19 +137,19 @@
     min-height: 250px;
   }
 
-  .mlgm-info-window {
+  .mlgm-info-window-content {
     max-width: 200px;
   }
 
-  .mlgm-info-window h3 {
+  .mlgm-info-window-content h3 {
     font-size: 14px;
   }
 
-  .mlgm-info-window p {
+  .mlgm-info-window-content p {
     font-size: 12px;
   }
 
-  .mlgm-info-window .mlgm-view-on-google {
+  .mlgm-info-window-content .mlgm-view-on-google {
     padding: 6px 12px;
     font-size: 12px;
   }
@@ -156,17 +160,17 @@
     min-height: 200px;
   }
 
-  .mlgm-info-window {
+  .mlgm-info-window-content {
     max-width: 180px;
     padding: 8px;
   }
 
-  .mlgm-info-window h3 {
+  .mlgm-info-window-content h3 {
     font-size: 13px;
     margin-bottom: 6px;
   }
 
-  .mlgm-info-window p {
+  .mlgm-info-window-content p {
     font-size: 11px;
   }
 }
@@ -180,15 +184,15 @@
 
 /* Large Screens */
 @media (min-width: 1440px) {
-  .mlgm-info-window {
+  .mlgm-info-window-content {
     max-width: 300px;
   }
 
-  .mlgm-info-window h3 {
+  .mlgm-info-window-content h3 {
     font-size: 18px;
   }
 
-  .mlgm-info-window p {
+  .mlgm-info-window-content p {
     font-size: 15px;
   }
 }
@@ -200,7 +204,7 @@
     border: 1px solid #ddd;
   }
 
-  .mlgm-info-window .mlgm-view-on-google {
+  .mlgm-info-window-content .mlgm-view-on-google {
     display: none;
   }
 }
@@ -212,11 +216,11 @@
 }
 
 /* RTL Support */
-[dir="rtl"] .mlgm-info-window {
+[dir="rtl"] .mlgm-info-window-content {
   text-align: right;
 }
 
-[dir="rtl"] .mlgm-info-window .mlgm-view-on-google {
+[dir="rtl"] .mlgm-info-window-content .mlgm-view-on-google {
   float: left;
 }
 
