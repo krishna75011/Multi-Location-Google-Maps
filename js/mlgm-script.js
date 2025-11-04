@@ -195,6 +195,19 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
             infoWindow.close();
         });
 
+        // Click event on marker - open info window
+        marker.addListener('click', function () {
+            infoWindow.setContent(infoContent);
+            if (marker instanceof google.maps.marker.AdvancedMarkerElement) {
+                // AdvancedMarkerElement
+                infoWindow.open(map, null);
+                infoWindow.setPosition(position);
+            } else {
+                // Standard Marker
+                infoWindow.open(map, marker);
+            }
+        });
+
         // Click event on info window - close it, unless it's the 'View on Google Maps' link
         infoWindow.addListener('domready', function () {
             const infoWindowElement = document.querySelector('.mlgm-info-window-content');
