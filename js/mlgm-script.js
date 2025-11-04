@@ -49,9 +49,15 @@ function initializeMap(mapElement, locations, zoom, markerImage) {
         // Calculate center point
         var bounds = new google.maps.LatLngBounds();
         var center = {
-            lat: locations[0].lat,
-            lng: locations[0].lng
+            lat: parseFloat(locations[0].lat),
+            lng: parseFloat(locations[0].lng)
         };
+
+        // Ensure zoom is a number
+        zoom = parseInt(zoom, 10);
+        if (isNaN(zoom) || zoom < 1 || zoom > 20) {
+            zoom = 10; // Default zoom if invalid
+        }
 
         // Map options
         var mapOptions = {
@@ -112,25 +118,15 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
             lng: parseFloat(location.lng)
         };
 
-        // Alternative: Use a pin-shaped marker
-        var pinIcon = {
-            path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
-            fillColor: '#FF0000',
-            fillOpacity: 1,
-            strokeColor: '#FFFFFF',
-            strokeWeight: 2,
-            scale: 1,
-            anchor: new google.maps.Point(0, 0)
-        };
+        // Create marker content
+        var markerContent = createMarkerContent(markerImage);
 
-        // Create marker
-        var marker = new google.maps.Marker({
+        // Create AdvancedMarkerElement (recommended API)
+        var marker = new google.maps.marker.AdvancedMarkerElement({
             position: position,
             map: map,
             title: location.title || 'Location',
-            icon: markerImage || pinIcon,
-            animation: google.maps.Animation.DROP,
-            optimized: false
+            content: markerContent
         });
 
         // Extend bounds
@@ -142,7 +138,13 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
         // Hover event - show info window
         marker.addListener('mouseover', function () {
             infoWindow.setContent(infoContent);
-            infoWindow.open(map, marker);
+            infoWindow.open(map, null);
+            infoWindow.setPosition(position);
+        });
+
+        // Mouse out event - close info window
+        marker.addListener('mouseout', function () {
+            infoWindow.close();
         });
 
         // Click event on info window - close it, unless it's the 'View on Google Maps' link
@@ -157,16 +159,46 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
             }
         });
 
-        // Marker animation on hover
-        marker.addListener('mouseover', function () {
-            if (marker.getAnimation() === null) {
-                marker.setAnimation(google.maps.Animation.BOUNCE);
-                setTimeout(function () {
-                    marker.setAnimation(null);
-                }, 750); // Bounce once
-            }
-        });
+        // Add hover animation to marker content
+        if (markerContent) {
+            markerContent.addEventListener('mouseover', function () {
+                this.style.transform = 'scale(1.2)';
+            });
+            markerContent.addEventListener('mouseout', function () {
+                this.style.transform = 'scale(1)';
+            });
+        }
     })(jQuery);
+}
+
+function createMarkerContent(markerImage) {
+    // Create marker DOM element for AdvancedMarkerElement
+    var markerDiv = document.createElement('div');
+    markerDiv.style.display = 'flex';
+    markerDiv.style.alignItems = 'center';
+    markerDiv.style.justifyContent = 'center';
+    markerDiv.style.cursor = 'pointer';
+    markerDiv.style.transition = 'transform 0.2s ease';
+
+    if (markerImage) {
+        // Use custom marker image
+        var img = document.createElement('img');
+        img.src = markerImage;
+        img.style.width = '40px';
+        img.style.height = '40px';
+        img.style.borderRadius = '50%';
+        img.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
+        markerDiv.appendChild(img);
+    } else {
+        // Use default pin marker
+        markerDiv.innerHTML = `
+            <svg width="32" height="40" viewBox="0 0 32 40" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
+                <path d="M 16,0 C 8,0 2,6 2,14 C 2,24 16,40 16,40 C 16,40 30,24 30,14 C 30,6 24,0 16,0 Z M 16,18 C 13,18 11,16 11,13 C 11,10 13,8 16,8 C 19,8 21,10 21,13 C 21,16 19,18 16,18 Z" fill="#1c944c" stroke="white" stroke-width="2"/>
+            </svg>
+        `;
+    }
+
+    return markerDiv;
 }
 
 function createInfoWindowContent(location) {

@@ -354,13 +354,19 @@
 
 /* Responsive Grid - Mobile (480px) */
 @media (max-width: 768px) {
+  .mlgm-cards-container {
+    margin-top: 25px;
+    padding: 0 15px;
+  }
+
   .mlgm-cards-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 15px;
   }
 
   .mlgm-location-card {
     border-radius: 6px;
+    margin-bottom: 8px;
   }
 
   .mlgm-card-header {
@@ -399,10 +405,15 @@
 @media (max-width: 480px) {
   .mlgm-cards-container {
     margin-top: 20px;
+    padding: 0 12px;
   }
 
   .mlgm-cards-grid {
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .mlgm-location-card {
+    margin-bottom: 6px;
   }
 
   .mlgm-card-header {
