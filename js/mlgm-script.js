@@ -118,16 +118,53 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
             lng: parseFloat(location.lng)
         };
 
-        // Create marker content
-        var markerContent = createMarkerContent(markerImage);
+        // Create marker icon for standard Marker API
+        var markerIcon = markerImage ? markerImage : {
+            path: 'M 0,0 C -2,-20 -10,-22 -10,-30 A 10,10 0 1,1 10,-30 C 10,-22 2,-20 0,0 z',
+            fillColor: '#1c944c',
+            fillOpacity: 1,
+            strokeColor: '#FFFFFF',
+            strokeWeight: 2,
+            scale: 1.5,
+            anchor: new google.maps.Point(0, 0)
+        };
 
-        // Create AdvancedMarkerElement (recommended API)
-        var marker = new google.maps.marker.AdvancedMarkerElement({
-            position: position,
-            map: map,
-            title: location.title || 'Location',
-            content: markerContent
-        });
+        // Try to use AdvancedMarkerElement, fallback to standard Marker
+        var marker;
+        try {
+            if (google.maps.marker && google.maps.marker.AdvancedMarkerElement && map.getMapId && map.getMapId()) {
+                // AdvancedMarkerElement requires a valid Map ID
+                var markerContent = createMarkerContent(markerImage);
+                marker = new google.maps.marker.AdvancedMarkerElement({
+                    position: position,
+                    map: map,
+                    title: location.title || 'Location',
+                    content: markerContent
+                });
+
+                // Add hover animation to marker content
+                if (markerContent) {
+                    markerContent.addEventListener('mouseover', function () {
+                        this.style.transform = 'scale(1.2)';
+                    });
+                    markerContent.addEventListener('mouseout', function () {
+                        this.style.transform = 'scale(1)';
+                    });
+                }
+            } else {
+                throw new Error('Map ID not available, using standard Marker');
+            }
+        } catch (e) {
+            // Fallback to standard google.maps.Marker
+            marker = new google.maps.Marker({
+                position: position,
+                map: map,
+                title: location.title || 'Location',
+                icon: markerIcon,
+                animation: google.maps.Animation.DROP,
+                optimized: false
+            });
+        }
 
         // Extend bounds
         bounds.extend(position);
@@ -138,8 +175,14 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
         // Hover event - show info window
         marker.addListener('mouseover', function () {
             infoWindow.setContent(infoContent);
-            infoWindow.open(map, null);
-            infoWindow.setPosition(position);
+            if (marker instanceof google.maps.marker.AdvancedMarkerElement) {
+                // AdvancedMarkerElement
+                infoWindow.open(map, null);
+                infoWindow.setPosition(position);
+            } else {
+                // Standard Marker
+                infoWindow.open(map, marker);
+            }
         });
 
         // Mouse out event - close info window
@@ -159,13 +202,15 @@ function addMarker(map, location, infoWindow, markerImage, bounds) {
             }
         });
 
-        // Add hover animation to marker content
-        if (markerContent) {
-            markerContent.addEventListener('mouseover', function () {
-                this.style.transform = 'scale(1.2)';
-            });
-            markerContent.addEventListener('mouseout', function () {
-                this.style.transform = 'scale(1)';
+        // Add bounce animation for standard Marker
+        if (!(marker instanceof google.maps.marker.AdvancedMarkerElement)) {
+            marker.addListener('mouseover', function () {
+                if (marker.getAnimation() === null) {
+                    marker.setAnimation(google.maps.Animation.BOUNCE);
+                    setTimeout(function () {
+                        marker.setAnimation(null);
+                    }, 750);
+                }
             });
         }
     })(jQuery);
