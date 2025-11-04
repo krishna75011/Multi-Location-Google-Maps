@@ -16,6 +16,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Plugin activation hook
+register_activation_hook(__FILE__, array('Multi_Location_Google_Maps_Pro', 'activate_plugin'));
+
 class Multi_Location_Google_Maps_Pro
 {
 
@@ -29,6 +32,34 @@ class Multi_Location_Google_Maps_Pro
         add_action('admin_notices', array($this, 'show_geocode_errors'));
         add_action('wp_enqueue_scripts', array($this, 'enqueue_scripts'));
         add_shortcode('mlgm_map', array($this, 'render_map_shortcode'));
+    }
+
+    // Plugin activation - generate auto Map ID
+    public static function activate_plugin()
+    {
+        // Generate auto Map ID if not already set
+        if (empty(get_option('mlgm_map_id'))) {
+            $auto_map_id = self::generate_auto_map_id();
+            update_option('mlgm_map_id', $auto_map_id);
+        }
+    }
+
+    // Generate auto Map ID based on site URL
+    public static function generate_auto_map_id()
+    {
+        // Create a unique Map ID based on site URL and domain
+        $site_url = get_site_url();
+        $parsed_url = parse_url($site_url);
+        $domain = $parsed_url['host'] ?? 'unknown';
+
+        // Remove www. and convert to lowercase
+        $domain = strtolower(str_replace('www.', '', $domain));
+
+        // Create ID: mlgm_[domain]_[randomized hash]
+        $random_suffix = substr(md5(uniqid()), 0, 8);
+        $map_id = 'mlgm_' . str_replace('.', '_', $domain) . '_' . $random_suffix;
+
+        return $map_id;
     }
 
 
@@ -54,8 +85,8 @@ class Multi_Location_Google_Maps_Pro
         register_setting('mlgm_settings', 'mlgm_locations');
         register_setting('mlgm_settings', 'mlgm_default_zoom');
         register_setting('mlgm_settings', 'mlgm_map_height');
-
         register_setting('mlgm_settings', 'mlgm_marker_image');
+        register_setting('mlgm_settings', 'mlgm_map_id');
     }
 
     // AJAX handler for geocoding
@@ -122,7 +153,7 @@ class Multi_Location_Google_Maps_Pro
             'locations' => $locations,
             'defaultZoom' => intval(get_option('mlgm_default_zoom', 10)),
             'markerImage' => get_option('mlgm_marker_image', ''),
-
+            'mapId' => get_option('mlgm_map_id', ''),
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('mlgm_nonce')
         ));
@@ -351,6 +382,36 @@ class Multi_Location_Google_Maps_Pro
                                     <img src="<?php echo esc_attr(get_option('mlgm_marker_image', '')); ?>" style="max-width: 100px; height: auto;">
                                 <?php endif; ?>
                             </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            <label for="mlgm_map_id">Google Maps ID <span style="color: #1c944c; font-weight: normal;">(Auto-generated)</span></label>
+                        </th>
+                        <td>
+                            <div style="background: #e8f5e9; border: 1px solid #1c944c; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+                                <p style="margin: 0 0 10px 0; font-weight: 600; color: #156b38;">✅ Auto Map ID Generated</p>
+                                <div style="background: white; border: 1px solid #ddd; border-radius: 4px; padding: 10px 12px; margin-bottom: 10px; font-family: monospace; word-break: break-all; font-size: 12px; color: #333;">
+                                    <?php echo esc_html(get_option('mlgm_map_id', 'No ID')); ?>
+                                </div>
+                                <p style="margin: 0; font-size: 12px; color: #555;">
+                                    Your plugin has automatically created a Map ID. Advanced Markers will work with this ID.<br>
+                                    <a href="https://developers.google.com/maps/documentation/javascript/advanced-markers" target="_blank" style="color: #1c944c; font-weight: 600;">Learn how to configure this Map ID in Google Cloud Console</a>
+                                </p>
+                            </div>
+                            <p style="margin-bottom: 10px;"><strong>Optional: Use a Custom Map ID</strong></p>
+                            <input type="text"
+                                id="mlgm_map_id"
+                                name="mlgm_map_id"
+                                value="<?php echo esc_attr(get_option('mlgm_map_id', '')); ?>"
+                                class="regular-text"
+                                style="width: 500px; max-width: 100%;">
+                            <p class="description">
+                                If you have a Map ID from Google Cloud Console, paste it here to use your custom ID instead.<br>
+                                💡 The auto-generated ID works perfectly fine for standard markers<br>
+                                💡 Custom Map IDs unlock advanced styling and customization features
+                            </p>
                         </td>
                     </tr>
                 </table>

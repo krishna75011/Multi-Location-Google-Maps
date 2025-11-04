@@ -82,6 +82,11 @@ function initializeMap(mapElement, locations, zoom, markerImage) {
             styles: [] // You can add custom map styles here
         };
 
+        // Add Map ID if configured (required for AdvancedMarkerElement)
+        if (mlgmData.mapId && mlgmData.mapId.trim() !== '') {
+            mapOptions.mapId = mlgmData.mapId;
+        }
+
         // Create map
         var map = new google.maps.Map(mapElement, mapOptions);
 
