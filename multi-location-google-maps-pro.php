@@ -507,7 +507,7 @@ class Multi_Location_Google_Maps_Pro
                     }
 
                     $button.prop('disabled', true).text('Testing...');
-                    $result.html('<div style="padding: 10px; background: #e7f3ff; border-left: 4px solid #2196F3; color: #1976d2; border-radius: 4px;"><span class="spinner is-active" style="float: none; margin: 0 10px 0 0;"></span>Testing API key...</div>');
+                    $result.html('<div style="padding: 10px; background: #e8f5e9; border-left: 4px solid #1c944c; color: #156b38; border-radius: 4px;"><span class="spinner is-active" style="float: none; margin: 0 10px 0 0;"></span>Testing API key...</div>');
 
                     // Test with a simple geocoding request
                     $.ajax({
@@ -521,8 +521,8 @@ class Multi_Location_Google_Maps_Pro
 
                             if (response.status === 'OK') {
                                 // API key works!
-                                var html = '<div style="padding: 15px; background: #d4edda; border-left: 4px solid #28a745; color: #155724; border-radius: 4px;">';
-                                html += '<h4 style="margin: 0 0 10px 0; color: #155724;">✅ Success! API Key is Working</h4>';
+                                var html = '<div style="padding: 15px; background: #e8f5e9; border-left: 4px solid #1c944c; color: #156b38; border-radius: 4px;">';
+                                html += '<h4 style="margin: 0 0 10px 0; color: #156b38;">✅ Success! API Key is Working</h4>';
                                 html += '<p style="margin: 5px 0;"><strong>Status:</strong> Active and functional</p>';
                                 html += '<p style="margin: 5px 0;"><strong>Geocoding API:</strong> ✓ Enabled and working</p>';
                                 html += '<p style="margin: 5px 0 0 0;"><em>Your API key is properly configured. You can now add locations!</em></p>';
@@ -541,14 +541,14 @@ class Multi_Location_Google_Maps_Pro
                                     html += '<div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 4px;">';
                                     html += '<p style="margin: 0 0 10px 0; font-weight: 600; color: #721c24;">🔧 How to Fix Referer Restrictions:</p>';
                                     html += '<ol style="margin: 5px 0 0 20px; line-height: 1.8;">';
-                                    html += '<li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color: #0066cc; font-weight: 600;">Google Cloud Credentials</a></li>';
+                                    html += '<li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color: #1c944c; font-weight: 600;">Google Cloud Credentials</a></li>';
                                     html += '<li>Click on your API key</li>';
                                     html += '<li>Under "Application restrictions", change to:<br><strong>"None"</strong> (for testing)<br>OR<br><strong>"IP addresses"</strong> and add your server IP</li>';
                                     html += '<li>Under "API restrictions", select:<br><strong>"Restrict key"</strong> and enable:<br>• Maps JavaScript API<br>• Geocoding API</li>';
                                     html += '<li>Click "Save"</li>';
                                     html += '<li>Wait 1-2 minutes and test again</li>';
                                     html += '</ol>';
-                                    html += '<p style="margin: 15px 0 0 0; padding: 10px; background: #e7f3ff; border-radius: 4px; color: #0066cc;">';
+                                    html += '<p style="margin: 15px 0 0 0; padding: 10px; background: #e8f5e9; border-radius: 4px; color: #1c944c;">';
                                     html += '<strong>💡 Tip:</strong> HTTP referrer restrictions work for website (frontend) requests but block server-side (backend) geocoding. Use "None" or "IP address" restrictions instead.';
                                     html += '</p>';
                                     html += '</div>';
@@ -622,6 +622,15 @@ class Multi_Location_Google_Maps_Pro
                             <label>Location Info/Description</label>
                             <textarea name="location_info_${locationIndex}" placeholder="e.g., Our main headquarters with parking available"></textarea>
                         </div>
+                        <div class="location-field" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                            <label>
+                                <input type="checkbox" name="location_show_card_${locationIndex}" checked style="margin-right: 8px;">
+                                <span style="font-weight: 600;">Show as Card Below Map</span>
+                            </label>
+                            <p class="description" style="margin-top: 5px; color: #666;">
+                                When checked, this location will appear as a card in the cards grid below the map
+                            </p>
+                        </div>
                     </div>
                 `;
                     $('#locations-container').append(html);
@@ -657,12 +666,14 @@ class Multi_Location_Google_Maps_Pro
                         const title = $(this).find(`input[name="location_title_${index}"]`).val().trim();
                         const address = $(this).find(`input[name="location_address_${index}"]`).val().trim();
                         const info = $(this).find(`textarea[name="location_info_${index}"]`).val().trim();
+                        const showCard = $(this).find(`input[name="location_show_card_${index}"]`).is(':checked');
 
                         if (title && address) {
                             locations.push({
                                 title: title,
                                 address: address,
-                                info: info
+                                info: info,
+                                show_card: showCard
                             });
                         }
                     });
@@ -704,6 +715,18 @@ class Multi_Location_Google_Maps_Pro
                 <label>Location Info/Description</label>
                 <textarea name="location_info_<?php echo $index; ?>"
                     placeholder="e.g., Our main headquarters with parking available"><?php echo esc_textarea($location['info'] ?? ''); ?></textarea>
+            </div>
+            <div class="location-field" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                <label>
+                    <input type="checkbox"
+                        name="location_show_card_<?php echo $index; ?>"
+                        <?php echo (isset($location['show_card']) && $location['show_card']) || !isset($location['show_card']) ? 'checked' : ''; ?>
+                        style="margin-right: 8px;">
+                    <span style="font-weight: 600;">Show as Card Below Map</span>
+                </label>
+                <p class="description" style="margin-top: 5px; color: #666;">
+                    When checked, this location will appear as a card in the cards grid below the map
+                </p>
             </div>
         </div>
     <?php

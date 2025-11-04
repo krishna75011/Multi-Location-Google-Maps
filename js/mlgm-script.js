@@ -32,6 +32,9 @@ function initializeMaps() {
             try {
                 initializeMap($mapElement[0], locations, zoom, markerImage);
                 $mapElement.data('mlgm-initialized', true);
+
+                // Render location cards below the map
+                renderLocationCards($mapElement, locations);
             } catch (error) {
                 console.error('Map initialization error:', error);
                 $mapElement.html('<div class="mlgm-map-error">Error loading map. Please try again.</div>');
@@ -104,8 +107,6 @@ function initializeMap(mapElement, locations, zoom, markerImage) {
 
 function addMarker(map, location, infoWindow, markerImage, bounds) {
     (function ($) {
-        console.log('markerImage:', markerImage);
-        // Create marker position
         var position = {
             lat: parseFloat(location.lat),
             lng: parseFloat(location.lng)
@@ -233,4 +234,77 @@ function escapeHtml(text) {
         "'": '&#039;'
     };
     return text.replace(/[&<>"']/g, function (m) { return map[m]; });
+}
+
+function renderLocationCards($mapElement, locations) {
+    (function ($) {
+        // Filter locations that should be shown as cards
+        var visibleCards = locations.filter(function (location) {
+            // Show card by default if show_card is not explicitly set to false
+            return location.show_card !== false;
+        });
+
+        // If no cards to display, don't render container
+        if (visibleCards.length === 0) {
+            return;
+        }
+
+        // Create cards container
+        var $cardsContainer = $('<div class="mlgm-cards-container"></div>');
+
+        // Create cards grid
+        var $cardsGrid = $('<div class="mlgm-cards-grid"></div>');
+
+        // Render each card
+        visibleCards.forEach(function (location, index) {
+            var card = createLocationCard(location);
+            $cardsGrid.append(card);
+        });
+
+        // Append grid to container
+        $cardsContainer.append($cardsGrid);
+
+        // Insert container after the map container
+        var $mapContainer = $mapElement.closest('.mlgm-map-container');
+        if ($mapContainer.length) {
+            $cardsContainer.insertAfter($mapContainer);
+        } else {
+            $cardsContainer.insertAfter($mapElement);
+        }
+    })(jQuery);
+}
+
+function createLocationCard(location) {
+    var card = '<div class="mlgm-location-card">';
+
+    // Card Header with Title
+    card += '<div class="mlgm-card-header">';
+    card += '<h3 class="mlgm-card-title">' + escapeHtml(location.title || 'Location') + '</h3>';
+    card += '</div>';
+
+    // Card Body
+    card += '<div class="mlgm-card-body">';
+
+    // Description
+    if (location.info) {
+        card += '<p class="mlgm-card-description">' + escapeHtml(location.info) + '</p>';
+    }
+
+    // Address
+    if (location.address) {
+        card += '<p class="mlgm-card-address">' + escapeHtml(location.address) + '</p>';
+    }
+
+    card += '</div>';
+
+    // Card Footer with Link
+    card += '<div class="mlgm-card-footer">';
+    var searchQuery = location.title + ' ' + location.address;
+    var googleMapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(searchQuery) + '&z=13&t=m&hl=en&gl=IN&mapclient=embed';
+    card += '<a href="' + escapeHtml(googleMapsUrl) + '" class="mlgm-card-link" target="_blank">View on Google Maps</a>';
+    card += '</div>';
+
+    card += '</div>';
+
+    return card;
 }
