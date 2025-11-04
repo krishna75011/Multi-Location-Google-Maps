@@ -241,7 +241,7 @@ class Multi_Location_Google_Maps_Pro
         $errors = get_transient('mlgm_geocode_errors');
         if (!empty($errors) && is_array($errors)) {
             echo '<div class="notice notice-warning is-dismissible" style="padding: 15px;">';
-            echo '<h3 style="margin-top: 0;">⚠️ Address Geocoding Issues</h3>';
+            echo '<h3 style="margin-top: 0;"><svg style="width: 20px; height: 20px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="#856404"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>Address Geocoding Issues</h3>';
             echo '<p>The following locations could not be geocoded. Please check and correct the addresses:</p>';
             echo '<table class="widefat" style="margin-top: 10px; background: white;">';
             echo '<thead><tr><th>Location</th><th>Address</th><th>Issue</th><th>Solution</th></tr></thead>';
@@ -301,10 +301,56 @@ class Multi_Location_Google_Maps_Pro
         }
 ?>
         <div class="wrap">
-            <h1>🗺️ Multi Location Google Maps Pro</h1>
+            <h1>
+                <svg style="width: 32px; height: 32px; display: inline-block; margin-right: 10px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                </svg>
+                Multi Location Google Maps Pro
+            </h1>
             <p class="description" style="font-size: 16px; margin-bottom: 20px;">
-                <strong>✨ New!</strong> Just enter addresses - coordinates are auto-detected!
+                <svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                    <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 2.67 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-4.42 0-6-2.55-6-6.2 0-2.34 1.08-5.36 6-9.6 4.92 4.24 6 7.26 6 9.6 0 3.65-1.58 6.2-6 6.2z"/>
+                </svg>
+                <strong>New!</strong> Just enter addresses - coordinates are auto-detected!
             </p>
+
+            <!-- Author Information -->
+            <div style="background: linear-gradient(135deg, #1c944c 0%, #156b38 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3 style="margin: 0 0 8px 0; font-size: 18px; color: white;">
+                            <svg style="width: 20px; height: 20px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5">
+                                <path d="M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            Developed by Webix Softwares
+                        </h3>
+                        <p style="margin: 5px 0; font-size: 14px; opacity: 0.95;">
+                            Powering location-based mapping solutions with simplicity and elegance
+                        </p>
+                        <p style="margin: 10px 0 0 0; font-size: 13px; opacity: 0.85;">
+                            <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1">
+                                <circle cx="12" cy="7" r="3"/>
+                                <path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/>
+                            </svg>
+                            Version 2.0.0 |
+                            <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <a href="https://webixsoftwares.com" target="_blank" style="color: white; text-decoration: underline;">webixsoftwares.com</a> |
+                            <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1">
+                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            <a href="https://webixsoftwares.com/contact" target="_blank" style="color: white; text-decoration: underline;">Contact Us</a>
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <svg style="width: 48px; height: 48px; margin-bottom: 8px;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/>
+                        </svg>
+                        <p style="margin: 0; font-size: 12px; opacity: 0.85;">Multi-Location<br>Google Maps</p>
+                    </div>
+                </div>
+            </div>
 
             <form method="post" action="options.php" id="mlgm-settings-form">
                 <?php settings_fields('mlgm_settings'); ?>
@@ -325,13 +371,22 @@ class Multi_Location_Google_Maps_Pro
                                 id="test_api_key"
                                 class="button button-secondary"
                                 style="margin-left: 10px; vertical-align: middle;">
-                                🔍 Test API Key
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/>
+                                </svg>
+                                Test API Key
                             </button>
                             <div id="api_test_result" style="margin-top: 10px;"></div>
                             <p class="description">
                                 <strong>Required:</strong> Get your API key from <a href="https://console.cloud.google.com/google/maps-apis" target="_blank">Google Cloud Console</a><br>
-                                ⚠️ Make sure to enable both <strong>Maps JavaScript API</strong> and <strong>Geocoding API</strong><br>
-                                💡 Click "Test API Key" to verify your key is working correctly
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 4px; vertical-align: middle;" viewBox="0 0 24 24" fill="#dc3545">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                                </svg>
+                                Make sure to enable both <strong>Maps JavaScript API</strong> and <strong>Geocoding API</strong><br>
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 4px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                Click "Test API Key" to verify your key is working correctly
                             </p>
                         </td>
                     </tr>
@@ -391,7 +446,12 @@ class Multi_Location_Google_Maps_Pro
                         </th>
                         <td>
                             <div style="background: #e8f5e9; border: 1px solid #1c944c; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
-                                <p style="margin: 0 0 10px 0; font-weight: 600; color: #156b38;">✅ Auto Map ID Generated</p>
+                                <p style="margin: 0 0 10px 0; font-weight: 600; color: #156b38;">
+                                    <svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#156b38">
+                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                    </svg>
+                                    Auto Map ID Generated
+                                </p>
                                 <div style="background: white; border: 1px solid #ddd; border-radius: 4px; padding: 10px 12px; margin-bottom: 10px; font-family: monospace; word-break: break-all; font-size: 12px; color: #333;">
                                     <?php echo esc_html(get_option('mlgm_map_id', 'No ID')); ?>
                                 </div>
@@ -409,8 +469,8 @@ class Multi_Location_Google_Maps_Pro
                                 style="width: 500px; max-width: 100%;">
                             <p class="description">
                                 If you have a Map ID from Google Cloud Console, paste it here to use your custom ID instead.<br>
-                                💡 The auto-generated ID works perfectly fine for standard markers<br>
-                                💡 Custom Map IDs unlock advanced styling and customization features
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 5px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>The auto-generated ID works perfectly fine for standard markers<br>
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 5px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Custom Map IDs unlock advanced styling and customization features
                             </p>
                         </td>
                     </tr>
@@ -418,7 +478,12 @@ class Multi_Location_Google_Maps_Pro
 
                 <hr style="margin: 30px 0;">
 
-                <h2>📍 Manage Locations</h2>
+                <h2>
+                    <svg style="width: 22px; height: 22px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                    </svg>
+                    Manage Locations
+                </h2>
                 <p class="description">Add your locations below. Just enter the address - coordinates will be auto-detected!</p>
 
                 <div id="locations-container" style="margin-top: 20px;">
@@ -436,19 +501,27 @@ class Multi_Location_Google_Maps_Pro
 
                 <p style="margin-top: 20px;">
                     <button type="button" id="add-location" class="button button-secondary" style="background: #00a32a; color: white; border-color: #00a32a;">
-                        ➕ Add Another Location
+                        <svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                        Add Another Location
                     </button>
                 </p>
 
                 <input type="hidden" id="mlgm_locations" name="mlgm_locations" value="">
 
-                <?php submit_button('💾 Save All Settings', 'primary large'); ?>
+                <?php submit_button('Save All Settings', 'primary large'); ?>
             </form>
 
             <hr style="margin: 40px 0;">
 
             <div style="background: #fff; border-left: 4px solid #00a32a; padding: 20px; margin: 20px 0;">
-                <h2 style="margin-top: 0;">💡 How to Use</h2>
+                <h2 style="margin-top: 0;">
+                    <svg style="width: 22px; height: 22px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                    How to Use
+                </h2>
                 <ol style="font-size: 15px; line-height: 1.8;">
                     <li>Add your locations using the form above (just enter addresses!)</li>
                     <li>Click "Save All Settings" - coordinates will be auto-detected</li>
@@ -457,23 +530,126 @@ class Multi_Location_Google_Maps_Pro
                     <li>That's it! Your map will display with all locations</li>
                 </ol>
 
-                <h3>✨ Features:</h3>
+                <h3>
+                    <svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Features:
+                </h3>
                 <ul style="font-size: 14px; line-height: 1.8;">
-                    <li>✅ <strong>Auto-geocoding:</strong> Just enter addresses, coordinates detected automatically when you save</li>
-                    <li>✅ <strong>Easy form interface:</strong> Simple fields, no JSON or technical knowledge needed</li>
-                    <li>✅ <strong>Hover info:</strong> Shows location details on marker hover</li>
-                    <li>✅ <strong>Click to navigate:</strong> Opens location in Google Maps in new tab</li>
-                    <li>✅ <strong>Fully responsive:</strong> Works perfectly on desktop, tablet, and mobile</li>
-                    <li>✅ <strong>Unlimited locations:</strong> Add as many locations as you need</li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Auto-geocoding:</strong> Just enter addresses, coordinates detected automatically when you save
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Easy form interface:</strong> Simple fields, no JSON or technical knowledge needed
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Hover info:</strong> Shows location details on marker hover
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Click to navigate:</strong> Opens location in Google Maps in new tab
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Fully responsive:</strong> Works perfectly on desktop, tablet, and mobile
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        <strong>Unlimited locations:</strong> Add as many locations as you need
+                    </li>
                 </ul>
 
-                <h3>📝 Tips for Best Results:</h3>
+                <h3>
+                    <svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                        <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
+                    </svg>
+                    Tips for Best Results:
+                </h3>
                 <ul style="font-size: 14px; line-height: 1.8;">
-                    <li>💡 Be specific with addresses - include street, city, state/province, and country</li>
-                    <li>💡 Famous landmarks work great (e.g., "Eiffel Tower, Paris, France")</li>
-                    <li>💡 After saving, check your map to verify all locations appear correctly</li>
-                    <li>💡 You can test addresses on Google Maps first to ensure they're valid</li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        Be specific with addresses - include street, city, state/province, and country
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        Famous landmarks work great (e.g., "Eiffel Tower, Paris, France")
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        After saving, check your map to verify all locations appear correctly
+                    </li>
+                    <li>
+                        <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        You can test addresses on Google Maps first to ensure they're valid
+                    </li>
                 </ul>
+            </div>
+
+            <hr style="margin: 40px 0;">
+
+            <!-- Footer - Author Information -->
+            <div style="background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-top: 30px; text-align: center;">
+                <p style="margin: 0 0 10px 0; font-size: 14px; color: #333;">
+                    <strong>
+                        <svg style="width: 18px; height: 18px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/>
+                        </svg>
+                        Multi Location Google Maps Pro v2.0.0
+                    </strong>
+                </p>
+                <p style="margin: 5px 0; font-size: 13px; color: #666;">
+                    Developed with
+                    <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#e74c3c" stroke="#e74c3c" stroke-width="1">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    by <strong><a href="https://webixsoftwares.com" target="_blank" style="color: #1c944c; text-decoration: none;">Webix Softwares</a></strong>
+                </p>
+                <p style="margin: 10px 0 0 0; font-size: 12px; color: #999;">
+                    <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <a href="mailto:info@webixsoftwares.com" style="color: #1c944c; text-decoration: none;">info@webixsoftwares.com</a> |
+                    <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
+                        <circle cx="12" cy="11" r="9" fill="none"/>
+                        <circle cx="12" cy="11" r="3"/>
+                        <path d="M12 2v5M12 18v5M2 11h5M17 11h5"/>
+                    </svg>
+                    <a href="https://webixsoftwares.com" target="_blank" style="color: #1c944c; text-decoration: none;">webixsoftwares.com</a> |
+                    <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
+                        <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                    </svg>
+                    <a href="https://webixsoftwares.com/contact" target="_blank" style="color: #1c944c; text-decoration: none;">Have questions?</a>
+                </p>
+                <p style="margin: 15px 0 0 0; font-size: 11px; color: #bbb;">
+                    <svg style="width: 12px; height: 12px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#bbb" stroke="#bbb" stroke-width="1.5">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    © 2025 Webix Softwares. All rights reserved.
+                </p>
             </div>
         </div>
 
@@ -563,7 +739,7 @@ class Multi_Location_Google_Maps_Pro
                     var $result = $('#api_test_result');
 
                     if (!apiKey) {
-                        $result.html('<div style="padding: 10px; background: #fff3cd; border-left: 4px solid #ffc107; color: #856404; border-radius: 4px;"><strong>⚠️ Warning:</strong> Please enter an API key first.</div>');
+                        $result.html('<div style="padding: 10px; background: #fff3cd; border-left: 4px solid #ffc107; color: #856404; border-radius: 4px;"><strong><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#856404"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>Warning:</strong> Please enter an API key first.</div>');
                         return;
                     }
 
@@ -578,14 +754,14 @@ class Multi_Location_Google_Maps_Pro
                             key: apiKey
                         },
                         success: function(response) {
-                            $button.prop('disabled', false).text('🔍 Test API Key');
+                            $button.prop('disabled', false).html('<svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Test API Key');
 
                             if (response.status === 'OK') {
                                 // API key works!
                                 var html = '<div style="padding: 15px; background: #e8f5e9; border-left: 4px solid #1c944c; color: #156b38; border-radius: 4px;">';
-                                html += '<h4 style="margin: 0 0 10px 0; color: #156b38;">✅ Success! API Key is Working</h4>';
+                                html += '<h4 style="margin: 0 0 10px 0; color: #156b38;"><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#156b38"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Success! API Key is Working</h4>';
                                 html += '<p style="margin: 5px 0;"><strong>Status:</strong> Active and functional</p>';
-                                html += '<p style="margin: 5px 0;"><strong>Geocoding API:</strong> ✓ Enabled and working</p>';
+                                html += '<p style="margin: 5px 0;"><strong>Geocoding API:</strong> <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 4px; vertical-align: middle;" viewBox="0 0 24 24" fill="#156b38"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Enabled and working</p>';
                                 html += '<p style="margin: 5px 0 0 0;"><em>Your API key is properly configured. You can now add locations!</em></p>';
                                 html += '</div>';
                                 $result.html(html);
@@ -593,14 +769,14 @@ class Multi_Location_Google_Maps_Pro
                                 // API key has issues
                                 var errorMsg = response.error_message || 'Request denied';
                                 var html = '<div style="padding: 15px; background: #f8d7da; border-left: 4px solid #dc3545; color: #721c24; border-radius: 4px;">';
-                                html += '<h4 style="margin: 0 0 10px 0; color: #721c24;">❌ API Key Error</h4>';
+                                html += '<h4 style="margin: 0 0 10px 0; color: #721c24;"><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#721c24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>API Key Error</h4>';
                                 html += '<p style="margin: 5px 0;"><strong>Status:</strong> ' + response.status + '</p>';
                                 html += '<p style="margin: 5px 0;"><strong>Error:</strong> ' + errorMsg + '</p>';
 
                                 // Check for specific referer restriction error
                                 if (errorMsg.includes('referer restrictions')) {
                                     html += '<div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 4px;">';
-                                    html += '<p style="margin: 0 0 10px 0; font-weight: 600; color: #721c24;">🔧 How to Fix Referer Restrictions:</p>';
+                                    html += '<p style="margin: 0 0 10px 0; font-weight: 600; color: #721c24;"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#721c24"><path d="M22.7 19l-9.1-9.1c.9-1.3 1.4-2.9 1.4-4.6 0-4.4-3.6-8-8-8s-8 3.6-8 8 3.6 8 8 8c1.7 0 3.2-.5 4.6-1.4l9.1 9.1.7-.7zM5 11c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z"/></svg>How to Fix Referer Restrictions:</p>';
                                     html += '<ol style="margin: 5px 0 0 20px; line-height: 1.8;">';
                                     html += '<li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color: #1c944c; font-weight: 600;">Google Cloud Credentials</a></li>';
                                     html += '<li>Click on your API key</li>';
@@ -610,7 +786,7 @@ class Multi_Location_Google_Maps_Pro
                                     html += '<li>Wait 1-2 minutes and test again</li>';
                                     html += '</ol>';
                                     html += '<p style="margin: 15px 0 0 0; padding: 10px; background: #e8f5e9; border-radius: 4px; color: #1c944c;">';
-                                    html += '<strong>💡 Tip:</strong> HTTP referrer restrictions work for website (frontend) requests but block server-side (backend) geocoding. Use "None" or "IP address" restrictions instead.';
+                                    html += '<strong><svg style="width: 14px; height: 14px; display: inline-block; margin-right: 5px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Tip:</strong> HTTP referrer restrictions work for website (frontend) requests but block server-side (backend) geocoding. Use "None" or "IP address" restrictions instead.';
                                     html += '</p>';
                                     html += '</div>';
                                 } else {
@@ -629,7 +805,7 @@ class Multi_Location_Google_Maps_Pro
                                 $result.html(html);
                             } else if (response.status === 'OVER_QUERY_LIMIT') {
                                 var html = '<div style="padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; color: #856404; border-radius: 4px;">';
-                                html += '<h4 style="margin: 0 0 10px 0; color: #856404;">⚠️ Quota Exceeded</h4>';
+                                html += '<h4 style="margin: 0 0 10px 0; color: #856404;"><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#856404"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>Quota Exceeded</h4>';
                                 html += '<p style="margin: 5px 0;">Your API key has exceeded its usage quota.</p>';
                                 html += '<p style="margin: 5px 0;">Enable billing in Google Cloud Console to get $200/month free credit.</p>';
                                 html += '<p style="margin: 10px 0 0 0;"><a href="https://console.cloud.google.com/billing" target="_blank" style="color: #856404; font-weight: 600;">→ Enable Billing</a></p>';
@@ -637,7 +813,7 @@ class Multi_Location_Google_Maps_Pro
                                 $result.html(html);
                             } else {
                                 var html = '<div style="padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; color: #856404; border-radius: 4px;">';
-                                html += '<h4 style="margin: 0 0 10px 0; color: #856404;">⚠️ Unexpected Response</h4>';
+                                html += '<h4 style="margin: 0 0 10px 0; color: #856404;"><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#856404"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>Unexpected Response</h4>';
                                 html += '<p style="margin: 5px 0;"><strong>Status:</strong> ' + response.status + '</p>';
                                 html += '<p style="margin: 5px 0;">The API responded but with an unexpected status. Please check your Google Cloud Console settings.</p>';
                                 html += '</div>';
@@ -645,10 +821,10 @@ class Multi_Location_Google_Maps_Pro
                             }
                         },
                         error: function(xhr, status, error) {
-                            $button.prop('disabled', false).text('🔍 Test API Key');
+                            $button.prop('disabled', false).html('<svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Test API Key');
 
                             var html = '<div style="padding: 15px; background: #f8d7da; border-left: 4px solid #dc3545; color: #721c24; border-radius: 4px;">';
-                            html += '<h4 style="margin: 0 0 10px 0; color: #721c24;">❌ Connection Error</h4>';
+                            html += '<h4 style="margin: 0 0 10px 0; color: #721c24;"><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#721c24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>Connection Error</h4>';
                             html += '<p style="margin: 5px 0;">Unable to connect to Google Maps API.</p>';
                             html += '<p style="margin: 5px 0;"><strong>Possible causes:</strong></p>';
                             html += '<ul style="margin: 5px 0 0 20px;">';
@@ -666,8 +842,8 @@ class Multi_Location_Google_Maps_Pro
                 $('#add-location').on('click', function() {
                     const html = `
                     <div class="location-item" data-index="${locationIndex}">
-                        <button type="button" class="remove-location">🗑️ Remove</button>
-                        <h3><span class="location-handle">☰</span> Location ${locationIndex + 1}</h3>
+                        <button type="button" class="remove-location"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-9l-1 1H5v2h14V4z"/></svg>Remove</button>
+                        <h3><span class="location-handle"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle; cursor: move;" viewBox="0 0 24 24" fill="#999"><path d="M15 18H9v-2h6v2zm0-5H9v-2h6v2zm0-5H9V6h6v2z"/></span> Location ${locationIndex + 1}</h3>
                         <div class="location-field">
                             <label>Location Title <span style="color: red;">*</span></label>
                             <input type="text" name="location_title_${locationIndex}" placeholder="e.g., New York Office" required>
@@ -676,7 +852,7 @@ class Multi_Location_Google_Maps_Pro
                             <label>Full Address <span style="color: red;">*</span></label>
                             <input type="text" name="location_address_${locationIndex}" placeholder="e.g., 123 Main Street, New York, NY 10001" required>
                             <p class="description" style="margin-top: 5px; color: #666;">
-                                💡 Be specific! Include street, city, state/province, and country for best results.
+                                <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 5px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Be specific! Include street, city, state/province, and country for best results.
                             </p>
                         </div>
                         <div class="location-field">
@@ -714,7 +890,7 @@ class Multi_Location_Google_Maps_Pro
                 // Update location numbers
                 function updateLocationNumbers() {
                     $('.location-item').each(function(index) {
-                        $(this).find('h3').html(`<span class="location-handle">☰</span> Location ${index + 1}`);
+                        $(this).find('h3').html(`<span class="location-handle"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle; cursor: move;" viewBox="0 0 24 24" fill="#999"><path d="M15 18H9v-2h6v2zm0-5H9v-2h6v2zm0-5H9V6h6v2z"/></span> Location ${index + 1}`);
                     });
                 }
 
@@ -751,8 +927,8 @@ class Multi_Location_Google_Maps_Pro
     {
     ?>
         <div class="location-item" data-index="<?php echo $index; ?>">
-            <button type="button" class="remove-location">🗑️ Remove</button>
-            <h3><span class="location-handle">☰</span> Location <?php echo $index + 1; ?></h3>
+            <button type="button" class="remove-location"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-9l-1 1H5v2h14V4z"/></svg>Remove</button>
+            <h3><span class="location-handle"><svg style="width: 16px; height: 16px; display: inline-block; margin-right: 6px; vertical-align: middle; cursor: move;" viewBox="0 0 24 24" fill="#999"><path d="M15 18H9v-2h6v2zm0-5H9v-2h6v2zm0-5H9V6h6v2z"/></span> Location <?php echo $index + 1; ?></h3>
             <div class="location-field">
                 <label>Location Title <span style="color: red;">*</span></label>
                 <input type="text"
@@ -769,7 +945,7 @@ class Multi_Location_Google_Maps_Pro
                     placeholder="e.g., 123 Main Street, New York, NY 10001"
                     required>
                 <p class="description" style="margin-top: 5px; color: #666;">
-                    💡 Be specific! Include street, city, state/province, and country for best results.
+                    <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 5px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Be specific! Include street, city, state/province, and country for best results.
                 </p>
             </div>
             <div class="location-field">
@@ -816,7 +992,7 @@ class Multi_Location_Google_Maps_Pro
 
         if (empty($valid_locations)) {
             $message = '<div style="padding: 20px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; color: #856404;">';
-            $message .= '<strong>⚠️ No valid locations to display.</strong><br>';
+            $message .= '<strong><svg style="width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#856404"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>No valid locations to display.</strong><br>';
 
             if (empty($locations)) {
                 $message .= 'Please add locations in the plugin settings.';
