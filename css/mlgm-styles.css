@@ -58,6 +58,24 @@
   margin-bottom: 10px;
 }
 
+.mlgm-info-window-content .mlgm-info-hq,
+.mlgm-info-window-content .mlgm-info-office-contact,
+.mlgm-info-window-content .mlgm-info-email {
+  font-size: 13px;
+  color: #666;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.mlgm-info-window-content .mlgm-info-email a {
+  color: #1c944c;
+  text-decoration: none;
+}
+
+.mlgm-info-window-content .mlgm-info-email a:hover {
+  text-decoration: underline;
+}
+
 .mlgm-info-window-content .mlgm-view-on-google {
   display: inline-block;
   padding: 8px 16px;
@@ -307,6 +325,24 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
+}
+
+.mlgm-card-hq,
+.mlgm-card-office-contact,
+.mlgm-card-email {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.mlgm-card-email a {
+  color: #1c944c;
+  text-decoration: none;
+}
+
+.mlgm-card-email a:hover {
+  text-decoration: underline;
 }
 
 .mlgm-card-address::before {

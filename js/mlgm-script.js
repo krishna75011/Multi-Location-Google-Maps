@@ -272,6 +272,21 @@ function createInfoWindowContent(location) {
         content += '<h3>' + escapeHtml(location.title) + '</h3>';
     }
 
+    // HQ
+    if (location.hq) {
+        content += '<p class="mlgm-info-hq"><strong>HQ:</strong> ' + escapeHtml(location.hq) + '</p>';
+    }
+
+    // Office Contact
+    if (location.office_contact) {
+        content += '<p class="mlgm-info-office-contact"><strong>Contact:</strong> ' + escapeHtml(location.office_contact) + '</p>';
+    }
+
+    // Email
+    if (location.email) {
+        content += '<p class="mlgm-info-email"><strong>Email:</strong> <a href="mailto:' + escapeHtml(location.email) + '">' + escapeHtml(location.email) + '</a></p>';
+    }
+
     // Info/Description
     if (location.info) {
         content += '<div class="mlgm-info-description">';
@@ -283,7 +298,6 @@ function createInfoWindowContent(location) {
     if (location.address) {
         content += '<p class="mlgm-info-address">' + escapeHtml(location.address) + '</p>';
     }
-
     // View on Google Maps button
     var searchQuery = location.title + ' ' + location.address;
     var googleMapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(searchQuery) + '&z=13&t=m&hl=en&gl=IN&mapclient=embed';
@@ -379,6 +393,20 @@ function createLocationCard(location) {
 
     // Card Body
     card += '<div class="mlgm-card-body">';
+    // HQ
+    if (location.hq) {
+        card += '<p class="mlgm-card-hq"><strong>HQ:</strong> ' + escapeHtml(location.hq) + '</p>';
+    }
+
+    // Office Contact
+    if (location.office_contact) {
+        card += '<p class="mlgm-card-office-contact"><strong>Contact:</strong> ' + escapeHtml(location.office_contact) + '</p>';
+    }
+
+    // Email
+    if (location.email) {
+        card += '<p class="mlgm-card-email"><strong>Email:</strong> <a href="mailto:' + escapeHtml(location.email) + '" style="color: #1c944c; text-decoration: none;">' + escapeHtml(location.email) + '</a></p>';
+    }
 
     // Description
     if (location.info) {
