@@ -5,8 +5,8 @@
  * Plugin URI: https://webixsoftwares.com/multi-location-google-maps
  * Description: Display Google Maps with multiple locations. Just enter addresses - coordinates auto-detected! Hover for info, click to open in Google Maps. Fully responsive.
  * Version: 2.0.0
- * Author: Webix Softwares
- * Author URI: https://webixsoftwares.com
+ * Author: Technicults
+ * Author URI: https://technicults.com
  * License: GPL v2 or later
  * Text Domain: multi-location-maps
  */
