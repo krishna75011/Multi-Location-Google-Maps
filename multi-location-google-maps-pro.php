@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Multi Location Google Maps Pro
- * Plugin URI: https://webixsoftwares.com/multi-location-google-maps
+ * Plugin URI: https://technicults.com/multi-location-google-maps
  * Description: Display Google Maps with multiple locations. Just enter addresses - coordinates auto-detected! Hover for info, click to open in Google Maps. Fully responsive.
  * Version: 2.0.0
  * Author: Technicults
@@ -322,7 +322,7 @@ class Multi_Location_Google_Maps_Pro
                             <svg style="width: 20px; height: 20px; display: inline-block; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5">
                                 <path d="M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                             </svg>
-                            Developed by Webix Softwares
+                            Developed by Technicults
                         </h3>
                         <p style="margin: 5px 0; font-size: 14px; opacity: 0.95;">
                             Powering location-based mapping solutions with simplicity and elegance
@@ -336,11 +336,11 @@ class Multi_Location_Google_Maps_Pro
                             <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5">
                                 <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                             </svg>
-                            <a href="https://webixsoftwares.com" target="_blank" style="color: white; text-decoration: underline;">webixsoftwares.com</a> |
+                            <a href="https://technicults.com" target="_blank" style="color: white; text-decoration: underline;">technicults.com</a> |
                             <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1">
                                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                             </svg>
-                            <a href="https://webixsoftwares.com/contact" target="_blank" style="color: white; text-decoration: underline;">Contact Us</a>
+                            <a href="https://technicults.com/contact" target="_blank" style="color: white; text-decoration: underline;">Contact Us</a>
                         </p>
                     </div>
                     <div style="text-align: center;">
@@ -630,29 +630,29 @@ class Multi_Location_Google_Maps_Pro
                     <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#e74c3c" stroke="#e74c3c" stroke-width="1">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
-                    by <strong><a href="https://webixsoftwares.com" target="_blank" style="color: #1c944c; text-decoration: none;">Webix Softwares</a></strong>
+                    by <strong><a href="https://technicults.com" target="_blank" style="color: #1c944c; text-decoration: none;">Technicults</a></strong>
                 </p>
                 <p style="margin: 10px 0 0 0; font-size: 12px; color: #999;">
                     <svg style="width: 14px; height: 14px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
                         <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                     </svg>
-                    <a href="mailto:info@webixsoftwares.com" style="color: #1c944c; text-decoration: none;">info@webixsoftwares.com</a> |
+                    <a href="mailto:info@technicults.com" style="color: #1c944c; text-decoration: none;">info@technicults.com</a> |
                     <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
                         <circle cx="12" cy="11" r="9" fill="none" />
                         <circle cx="12" cy="11" r="3" />
                         <path d="M12 2v5M12 18v5M2 11h5M17 11h5" />
                     </svg>
-                    <a href="https://webixsoftwares.com" target="_blank" style="color: #1c944c; text-decoration: none;">webixsoftwares.com</a> |
+                    <a href="https://technicults.com" target="_blank" style="color: #1c944c; text-decoration: none;">technicults.com</a> |
                     <svg style="width: 14px; height: 14px; display: inline-block; margin: 0 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#1c944c" stroke="#1c944c" stroke-width="1">
                         <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
                     </svg>
-                    <a href="https://webixsoftwares.com/contact" target="_blank" style="color: #1c944c; text-decoration: none;">Have questions?</a>
+                    <a href="https://technicults.com/contact" target="_blank" style="color: #1c944c; text-decoration: none;">Have questions?</a>
                 </p>
                 <p style="margin: 15px 0 0 0; font-size: 11px; color: #bbb;">
                     <svg style="width: 12px; height: 12px; display: inline-block; margin-right: 6px; vertical-align: middle;" viewBox="0 0 24 24" fill="#bbb" stroke="#bbb" stroke-width="1.5">
                         <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                     </svg>
-                    © 2025 Webix Softwares. All rights reserved.
+                    © 2025 Technicults. All rights reserved.
                 </p>
             </div>
         </div>
